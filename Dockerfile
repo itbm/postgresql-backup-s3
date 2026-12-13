@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS build
+FROM alpine:3.25 AS build
 
 WORKDIR /app
 
@@ -11,7 +11,7 @@ COPY go.mod go.sum main.go /app/
 RUN go mod download \
 	&& CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o out/go-cron .
 
-FROM alpine:3.24
+FROM alpine:3.25
 LABEL maintainer="ITBM"
 
 RUN apk update \
